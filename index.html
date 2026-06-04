@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greystone — Private Chauffeur Services</title>
+<meta name="description" content="Greystone provides discreet, premium chauffeur-driven transportation for professionals and private clients across the UK.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"></noscript>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --stone:#F5F0E8;
+  --dark:#0c0c0b;
+  --mid:#111110;
+  --deep:#0a0a09;
+  --border:rgba(245,240,232,0.12);
+  --muted:rgba(245,240,232,0.5);
+  --font-head:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--mid);
+  color:var(--stone);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+body{opacity:0;animation:fadeIn 0.8s ease forwards}
+body.page-leaving{opacity:0;transition:opacity 0.35s ease}
+@keyframes fadeIn{to{opacity:1}}
+
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.9s ease,transform 0.9s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:36px 56px;
+  transition:background 0.5s,padding 0.4s,border-color 0.5s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(10,10,9,0.94);
+  backdrop-filter:blur(16px);
+  padding:22px 56px;
+  border-bottom-color:var(--border);
+}
+.nav-logo{
+  font-family:var(--font-head);font-size:22px;font-weight:400;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--stone);text-decoration:none;
+  mix-blend-mode:difference;
+}
+nav.scrolled .nav-logo{mix-blend-mode:normal}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{
+  font-family:var(--font-body);
+  font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(245,240,232,0.6);text-decoration:none;transition:color 0.25s;
+  mix-blend-mode:difference;
+}
+.nav-links a:hover{color:var(--stone)}
+nav.scrolled .nav-links a{mix-blend-mode:normal;color:var(--muted)}
+nav.scrolled .nav-links a:hover{color:var(--stone)}
+.nav-enquire{
+  font-family:var(--font-body);
+  font-size:11px;font-weight:400;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--dark);background:var(--stone);
+  border:none;padding:11px 28px;cursor:pointer;text-decoration:none;
+  transition:opacity 0.25s;
+}
+.nav-enquire:hover{opacity:0.8}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;
+}
+.hamburger span{display:block;width:22px;height:1px;background:var(--stone);transition:all 0.3s}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mob-menu{
+  display:none;position:fixed;inset:0;
+  background:var(--dark);z-index:99;
+  flex-direction:column;align-items:center;justify-content:center;gap:28px;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{
+  font-family:var(--font-head);font-size:48px;font-weight:300;
+  font-style:italic;letter-spacing:0.04em;
+  color:var(--stone);text-decoration:none;opacity:0.65;transition:opacity 0.2s;
+}
+.mob-menu a:hover{opacity:1}
+
+/* ── HERO ── */
+.hero{
+  position:relative;width:100%;height:100vh;min-height:640px;
+  display:flex;align-items:flex-end;overflow:hidden;
+}
+.hero video{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0.88);
+  width:114%;height:114%;
+  object-fit:cover;object-position:center;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(10,10,9,0.1) 0%,
+    rgba(10,10,9,0.0) 30%,
+    rgba(10,10,9,0.5) 72%,
+    rgba(10,10,9,0.97) 100%
+  );
+}
+.hero-content{
+  position:relative;z-index:2;width:100%;
+  padding:0 56px 68px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:48px;
+}
+.hero-tag{
+  display:inline-block;
+  font-family:var(--font-body);
+  font-size:11px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--stone);border:1px solid rgba(245,240,232,0.3);
+  padding:6px 14px;margin-bottom:20px;
+  mix-blend-mode:difference;
+}
+.hero-title{
+  font-family:var(--font-head);
+  font-size:clamp(64px,9vw,130px);
+  font-weight:300;font-style:italic;
+  line-height:0.92;letter-spacing:0.01em;
+  color:var(--stone);mix-blend-mode:difference;
+}
+.hero-right{max-width:300px;flex-shrink:0;padding-bottom:4px}
+.hero-desc{
+  font-family:var(--font-body);
+  font-size:15px;font-weight:300;line-height:1.85;
+  color:var(--stone);margin-bottom:28px;
+  opacity:0.78;mix-blend-mode:difference;
+}
+.hero-scroll{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--font-body);
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--stone);opacity:0.55;mix-blend-mode:difference;
+}
+.hero-scroll-line{width:36px;height:1px;background:var(--stone);opacity:0.35}
+
+/* ── SECTIONS ── */
+section{padding:160px 56px}
+
+.section-label{
+  font-family:var(--font-body);
+  font-size:11px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:56px;
+  display:flex;align-items:center;gap:16px;
+}
+.section-label::after{content:'';height:1px;background:var(--border);width:48px}
+
+/* ── ABOUT ── */
+.about-body{
+  font-family:var(--font-body);
+  font-size:17px;font-weight:300;line-height:1.9;
+  color:var(--muted);max-width:620px;
+}
+.stat-row{display:flex;gap:72px;padding-top:64px}
+.stat-num{
+  font-family:var(--font-head);
+  font-size:clamp(64px,8vw,100px);
+  font-weight:300;letter-spacing:0.02em;
+  color:var(--stone);line-height:1;
+}
+.stat-desc{
+  font-family:var(--font-body);
+  font-size:12px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);margin-top:10px;
+}
+
+/* ── SERVICES ── */
+.services{background:var(--deep)}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);
+}
+.service-card{
+  background:var(--deep);padding:48px 40px;transition:background 0.35s;
+}
+.service-card:hover{background:var(--mid)}
+.service-num{
+  font-family:var(--font-head);font-size:13px;font-weight:300;
+  letter-spacing:0.2em;color:var(--muted);margin-bottom:28px;
+}
+.service-title{
+  font-family:var(--font-head);
+  font-size:30px;font-weight:300;font-style:italic;
+  letter-spacing:0.02em;color:var(--stone);
+  margin-bottom:16px;line-height:1.1;
+}
+.service-desc{
+  font-family:var(--font-body);
+  font-size:15px;font-weight:300;line-height:1.85;color:var(--muted);
+}
+
+/* ── FLEET ── */
+.fleet-list{max-width:860px}
+.fleet-row{
+  display:flex;align-items:center;
+  padding:32px 0;border-bottom:1px solid var(--border);
+}
+.fleet-row:first-child{border-top:1px solid var(--border)}
+.fleet-name{
+  font-family:var(--font-head);
+  font-size:26px;font-weight:300;font-style:italic;
+  color:var(--stone);min-width:280px;
+}
+.fleet-info{flex:1}
+.fleet-detail{font-family:var(--font-body);font-size:15px;font-weight:300;color:var(--muted)}
+.fleet-seats{
+  font-family:var(--font-body);
+  font-size:11px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--border);padding:10px 22px;
+}
+
+/* ── FULL VIDEO ── */
+.full-video-wrap{position:relative;width:100%;height:100vh;overflow:hidden}
+.full-video{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.full-video-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(10,10,9,0.3) 0%,
+    rgba(10,10,9,0.0) 30%,
+    rgba(10,10,9,0.0) 70%,
+    rgba(10,10,9,0.4) 100%
+  );
+}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start}
+.contact-headline{
+  font-family:var(--font-head);
+  font-size:clamp(44px,5.5vw,76px);
+  font-weight:300;font-style:italic;
+  line-height:0.95;letter-spacing:0.01em;
+  color:var(--stone);margin-bottom:48px;
+}
+.contact-info{display:flex;flex-direction:column;gap:28px}
+.contact-email{
+  font-family:var(--font-body);
+  font-size:16px;font-weight:300;color:var(--muted);
+  text-decoration:none;transition:color 0.2s;letter-spacing:0.02em;
+}
+.contact-email:hover{color:var(--stone)}
+.contact-socials{display:flex;flex-direction:column;gap:14px}
+.contact-socials a{
+  font-family:var(--font-body);
+  font-size:15px;font-weight:300;color:var(--muted);
+  text-decoration:none;transition:color 0.2s;
+}
+.contact-socials a:hover{color:var(--stone)}
+.contact-form{display:flex;flex-direction:column;gap:32px}
+.form-group{display:flex;flex-direction:column;gap:10px}
+.form-group label{
+  font-family:var(--font-body);
+  font-size:11px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);opacity:0.7;
+}
+.form-group input,
+.form-group textarea{
+  background:none;border:none;border-bottom:1px solid var(--border);
+  color:var(--stone);font-family:var(--font-body);font-size:16px;font-weight:300;
+  padding:12px 0;outline:none;resize:none;
+  transition:border-color 0.3s;width:100%;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:var(--muted);opacity:0.45}
+.form-group input:focus,
+.form-group textarea:focus{border-bottom-color:var(--stone)}
+.form-btn{
+  align-self:flex-start;
+  font-family:var(--font-body);
+  font-size:11px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--dark);background:var(--stone);
+  border:none;padding:16px 48px;cursor:pointer;
+  transition:opacity 0.25s;margin-top:8px;
+}
+.form-btn:hover{opacity:0.8}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--deep);
+  padding:64px 56px 48px;
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:48px;align-items:start;
+}
+.footer-logo{
+  font-family:var(--font-head);font-size:24px;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--stone);text-decoration:none;display:block;margin-bottom:18px;
+}
+.footer-bio{
+  font-family:var(--font-body);
+  font-size:14px;font-weight:300;line-height:1.85;color:var(--muted);max-width:280px;
+}
+.footer-group-label{
+  font-family:var(--font-body);
+  font-size:10px;font-weight:400;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;opacity:0.6;
+}
+.footer-link-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.footer-link-list a{
+  font-family:var(--font-body);
+  font-size:15px;font-weight:300;color:var(--muted);text-decoration:none;
+  transition:color 0.2s;
+}
+.footer-link-list a:hover{color:var(--stone)}
+.footer-bottom{
+  grid-column:1/-1;padding-top:40px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-credit{
+  font-family:var(--font-body);
+  font-size:11px;font-weight:300;letter-spacing:0.08em;color:var(--muted);opacity:0.45;
+  text-decoration:none;transition:opacity 0.2s;
+}
+.footer-credit:hover{opacity:0.8}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:22px 24px}
+  nav.scrolled{padding:16px 24px}
+  .nav-links,.nav-enquire{display:none}
+  .hamburger{display:flex}
+  .hero-content{flex-direction:column;align-items:flex-start;padding:0 24px 48px;gap:20px}
+  .hero-right{max-width:100%}
+  section{padding:100px 24px}
+  .stat-row{gap:36px;flex-wrap:wrap}
+  .services-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:56px}
+  footer{grid-template-columns:1fr 1fr;padding:40px 24px;gap:32px}
+  .footer-bottom{flex-direction:column;gap:12px;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Greystone</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+  </ul>
+  <a href="#enquire" class="nav-enquire">Enquire</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#fleet">Fleet</a>
+  <a href="#enquire">Enquire</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video autoplay muted loop playsinline>
+    <source src="video/greystone-hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">Private Chauffeur Services — UK</div>
+      <h1 class="hero-title">Greystone</h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-desc">Discreet, professional transportation for those who expect more. Point-to-point, on your terms.</p>
+      <div class="hero-scroll">
+        <span class="hero-scroll-line"></span>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <p class="about-body fade-up">Greystone is a private chauffeur service built for professionals, executives and private clients who value discretion above all. Every journey is handled with the same care — whether a morning airport transfer or a full-day engagement across the city.</p>
+  <div class="stat-row">
+    <div class="stat-item fade-up">
+      <div class="stat-num">12+</div>
+      <div class="stat-desc">Years Operating</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">4,000+</div>
+      <div class="stat-desc">Journeys Completed</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-num">100%</div>
+      <div class="stat-desc">On-Time Record</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="section-label">Services</div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">01</div>
+      <div class="service-title">Airport Transfers</div>
+      <p class="service-desc">Meet and greet, flight monitoring, and door-to-terminal service. All major UK airports covered.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">02</div>
+      <div class="service-title">Corporate Travel</div>
+      <p class="service-desc">Full-day bookings, multi-stop itineraries and account management for regular business clients.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">03</div>
+      <div class="service-title">Private Occasions</div>
+      <p class="service-desc">Weddings, private events and personal engagements — handled with the same quiet professionalism.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="section-label">Fleet</div>
+  <div class="fleet-list">
+    <div class="fleet-row fade-up">
+      <div class="fleet-name">Mercedes S-Class</div>
+      <div class="fleet-info">
+        <div class="fleet-detail">Executive saloon — flagship comfort</div>
+      </div>
+      <div class="fleet-seats">1–3 Passengers</div>
+    </div>
+    <div class="fleet-row fade-up">
+      <div class="fleet-name">Mercedes V-Class</div>
+      <div class="fleet-info">
+        <div class="fleet-detail">Premium MPV — space without compromise</div>
+      </div>
+      <div class="fleet-seats">1–6 Passengers</div>
+    </div>
+    <div class="fleet-row fade-up">
+      <div class="fleet-name">Range Rover LWB</div>
+      <div class="fleet-info">
+        <div class="fleet-detail">Prestige SUV — commanding presence</div>
+      </div>
+      <div class="fleet-seats">1–4 Passengers</div>
+    </div>
+    <div class="fleet-row fade-up">
+      <div class="fleet-name">Rolls-Royce Ghost</div>
+      <div class="fleet-info">
+        <div class="fleet-detail">Ultra-prestige — for the exceptional occasion</div>
+      </div>
+      <div class="fleet-seats">1–3 Passengers</div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL VIDEO -->
+<div class="full-video-wrap">
+  <video autoplay muted loop playsinline class="full-video">
+    <source src="video/greystone-interior.mp4" type="video/mp4">
+  </video>
+  <div class="full-video-overlay"></div>
+</div>
+
+<!-- ENQUIRE -->
+<section id="enquire">
+  <div class="section-label">Enquiries</div>
+  <div class="contact-grid">
+    <div class="fade-up">
+      <h2 class="contact-headline">Travel on<br>your terms.</h2>
+      <div class="contact-info">
+        <a href="mailto:enquiries@greystonetravel.co.uk" class="contact-email">enquiries@greystonetravel.co.uk</a>
+        <div class="contact-socials">
+          <a href="tel:+441202000000">+44 (0) 1202 000 000</a>
+          <a href="#" target="_blank">Instagram</a>
+          <a href="#" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form fade-up" id="contactForm">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Journey details</label>
+        <textarea name="message" rows="5" placeholder="Date, pick-up, destination, number of passengers..." required></textarea>
+      </div>
+      <button type="submit" class="form-btn">Send Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a href="#hero" class="footer-logo">Greystone</a>
+    <p class="footer-bio">Private chauffeur services for professionals and private clients. Discreet, punctual and impeccably presented.</p>
+  </div>
+
+  <div>
+    <div class="footer-group-label">Navigate</div>
+    <ul class="footer-link-list">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#fleet">Fleet</a></li>
+      <li><a href="#enquire">Enquire</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="footer-group-label">Contact</div>
+    <ul class="footer-link-list">
+      <li><a href="mailto:enquiries@greystonetravel.co.uk">Email Us</a></li>
+      <li><a href="tel:+441202000000">Call Us</a></li>
+      <li><a href="#" target="_blank">Instagram</a></li>
+      <li><a href="#" target="_blank">LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="footer-group-label">Service Areas</div>
+    <ul class="footer-link-list">
+      <li><a href="#enquire">London</a></li>
+      <li><a href="#enquire">South Coast</a></li>
+      <li><a href="#enquire">Nationwide</a></li>
+      <li><a href="#enquire">Europe</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-credit">© 2025 Greystone Chauffeur Services. All rights reserved.</span>
+    <a href="https://www.madebydhoop.co.uk" target="_blank" class="footer-credit">Website by Dhoop Studio</a>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+const hamburger = document.getElementById('hamburger');
+const mobMenu = document.getElementById('mobMenu');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobMenu.classList.toggle('open');
+  document.body.style.overflow = mobMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+mobMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
